@@ -1,1 +1,131 @@
 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>可愛小互動</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#fff7fb;
+        font-family:"Arial", sans-serif;
+        overflow:hidden;
+    }
+
+    .box{
+        text-align:center;
+    }
+
+    .ribbon{
+        font-size:80px;
+        margin-bottom:10px;
+        animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float{
+        0%,100%{transform:translateY(0);}
+        50%{transform:translateY(-10px);}
+    }
+
+    h1{
+        color:#ff77aa;
+        margin-bottom:30px;
+    }
+
+    .buttons{
+        display:flex;
+        gap:20px;
+        justify-content:center;
+    }
+
+    button{
+        border:none;
+        border-radius:20px;
+        padding:12px 24px;
+        font-size:20px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    #cuteBtn{
+        background:#ff9fc5;
+        color:white;
+    }
+
+    #okayBtn{
+        background:#ffd6e7;
+        color:#ff5f9a;
+    }
+
+    .message{
+        position:absolute;
+        top:20px;
+        font-size:22px;
+        color:#ff5f9a;
+        opacity:0;
+        transition:0.3s;
+    }
+
+    .heart{
+        font-size:100px;
+        animation: pop 1s infinite alternate;
+    }
+
+    @keyframes pop{
+        from{transform:scale(1);}
+        to{transform:scale(1.2);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="message" id="msg">要不你再想想？🤨</div>
+
+<div class="box" id="mainBox">
+    <div class="ribbon">🎀</div>
+    <h1>你覺得我可愛嗎？</h1>
+
+    <div class="buttons">
+        <button id="cuteBtn">可愛</button>
+        <button id="okayBtn">還行</button>
+    </div>
+</div>
+
+<script>
+    const cuteBtn = document.getElementById("cuteBtn");
+    const okayBtn = document.getElementById("okayBtn");
+    const msg = document.getElementById("msg");
+    const mainBox = document.getElementById("mainBox");
+
+    let scale = 1;
+
+    // 點「還行」
+    okayBtn.addEventListener("click", () => {
+        msg.style.opacity = 1;
+
+        scale += 0.4;
+        cuteBtn.style.transform = `scale(${scale})`;
+
+        setTimeout(() => {
+            msg.style.opacity = 0;
+        }, 1200);
+    });
+
+    // 點「可愛」
+    cuteBtn.addEventListener("click", () => {
+        mainBox.innerHTML = `
+            <h1 style="color:#ff77aa;">謝謝你！</h1>
+            <div class="heart">🩶</div>
+        `;
+    });
+</script>
+
+</body>
+</html>
